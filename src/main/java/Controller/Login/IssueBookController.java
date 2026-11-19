@@ -1,6 +1,8 @@
 package Controller.Login;
 
 import Util.HibernateUtil;
+import bo.IssuedBookBO;
+import bo.impl.IssuedBookBOImpl;
 import dto.IssueDTO;
 import entity.Book;
 import entity.Member;
@@ -11,7 +13,7 @@ import javafx.scene.control.Alert;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.DatePicker;
 import javafx.scene.control.Label;
-import model.IssueBookModel;
+import javafx.scene.control.TextField;
 import org.hibernate.Session;
 
 import java.time.LocalDate;
@@ -23,14 +25,16 @@ public class IssueBookController {
 
     @FXML private ComboBox<String> memberComboBox;
     @FXML private ComboBox<String> bookComboBox;
+    @FXML private TextField memberField;
+    @FXML private TextField bookField;
     @FXML private DatePicker issueDatePicker;
     @FXML private DatePicker dueDatePicker;
+    @FXML private Label statusLabel;
     @FXML private Label messageLabel;
 
-    private Map<String, String> memberMap = new HashMap<>();
-    private Map<String, String> bookMap = new HashMap<>();
-
-    private final IssueBookModel issueBookModel = new IssueBookModel();
+    private final IssuedBookBO issuedBookBO = new IssuedBookBOImpl();
+    private final Map<String, String> memberMap = new HashMap<>();
+    private final Map<String, String> bookMap = new HashMap<>();
 
     @FXML
     public void initialize() {
@@ -38,11 +42,19 @@ public class IssueBookController {
         dueDatePicker.setValue(LocalDate.now().plusDays(14));
         loadMembers();
         loadBooks();
+
+        memberComboBox.setOnAction(e -> {
+            String sel = memberComboBox.getValue();
+            if (sel != null) memberField.setText(memberMap.get(sel));
+        });
+        bookComboBox.setOnAction(e -> {
+            String sel = bookComboBox.getValue();
+            if (sel != null) bookField.setText(bookMap.get(sel));
+        });
     }
 
     private void loadMembers() {
         ObservableList<String> list = FXCollections.observableArrayList();
-        memberMap.clear();
         try (Session session = HibernateUtil.getSessionFactory().openSession()) {
             List<Member> members = session.createQuery("FROM Member", Member.class).list();
             for (Member m : members) {
@@ -50,64 +62,55 @@ public class IssueBookController {
                 list.add(display);
                 memberMap.put(display, m.getMemberId());
             }
-            memberComboBox.setItems(list);
         } catch (Exception e) {
             e.printStackTrace();
-            messageLabel.setText("Error loading members: " + e.getMessage());
         }
+        memberComboBox.setItems(list);
     }
 
     private void loadBooks() {
         ObservableList<String> list = FXCollections.observableArrayList();
-        bookMap.clear();
         try (Session session = HibernateUtil.getSessionFactory().openSession()) {
-            List<Book> books = session.createQuery("FROM Book WHERE availableQuantity > 0", Book.class).list();
+            List<Book> books = session.createQuery("FROM Book", Book.class).list();
             for (Book b : books) {
-                String display = b.getId() + " - " + b.getTitle();
+                String display = b.getIsbn() + " - " + b.getTitle();
                 list.add(display);
-                bookMap.put(display, b.getId());
+                bookMap.put(display, b.getIsbn());
             }
-            bookComboBox.setItems(list);
         } catch (Exception e) {
             e.printStackTrace();
-            messageLabel.setText("Error loading books: " + e.getMessage());
         }
+        bookComboBox.setItems(list);
     }
 
     @FXML
     private void handleIssueBook() {
-        String memberDisplay = memberComboBox.getValue();
-        String bookDisplay = bookComboBox.getValue();
-        LocalDate issueDate = issueDatePicker.getValue();
-        LocalDate dueDate = dueDatePicker.getValue();
-
-        if (memberDisplay == null || bookDisplay == null || issueDate == null || dueDate == null) {
-            messageLabel.setText("Please fill all fields!");
+        String memberSel = memberComboBox.getValue();
+        String bookSel = bookComboBox.getValue();
+        if (memberSel == null || bookSel == null) {
+            messageLabel.setText("Please select Member and Book!");
             return;
         }
-        if (dueDate.isBefore(issueDate)) {
-            messageLabel.setText("Due date must be after issue date!");
-            return;
-        }
-
-        try {
-            String memberId = memberMap.get(memberDisplay);
-            String isbn = bookMap.get(bookDisplay);
-            IssueDTO dto = new IssueDTO(memberId, isbn, issueDate, dueDate, "BORROWED");
-            boolean isIssued = issueBookModel.issueBook(dto);
-            if (isIssued) {
-                Alert alert = new Alert(Alert.AlertType.INFORMATION);
-                alert.setTitle("Success");
-                alert.setHeaderText("Book Issued Successfully!");
-                alert.setContentText("Member: " + memberDisplay + "\nBook: " + bookDisplay);
-                alert.showAndWait();
-                handleClear();
-            } else {
-                messageLabel.setText("Issue Failed! Book not available or already borrowed.");
-            }
-        } catch (Exception e) {
-            e.printStackTrace();
-            messageLabel.setText("Error: " + e.getMessage());
+        IssueDTO dto = new IssueDTO(
+                0,
+                memberMap.get(memberSel),
+                bookMap.get(bookSel),
+                "",
+                issueDatePicker.getValue(),
+                dueDatePicker.getValue(),
+                null,
+                "BORROWED"
+        );
+        boolean ok = issuedBookBO.issueBook(dto);
+        if (ok) {
+            Alert alert = new Alert(Alert.AlertType.INFORMATION);
+            alert.setTitle("Success");
+            alert.setHeaderText("Book Issued Successfully!");
+            alert.setContentText("Member: " + dto.getMemberId() + "\nBook: " + dto.getIsbn());
+            alert.showAndWait();
+            handleClear();
+        } else {
+            messageLabel.setText("Issue Failed! Book may be already issued or not available.");
         }
     }
 
@@ -115,9 +118,11 @@ public class IssueBookController {
     private void handleClear() {
         memberComboBox.setValue(null);
         bookComboBox.setValue(null);
+        memberField.clear();
+        bookField.clear();
         issueDatePicker.setValue(LocalDate.now());
         dueDatePicker.setValue(LocalDate.now().plusDays(14));
         messageLabel.setText("");
-        loadBooks();
+        if (statusLabel != null) statusLabel.setText("");
     }
 }
