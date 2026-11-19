@@ -1,7 +1,8 @@
 package Controller.Login;
 
+import bo.MemberBO;
+import bo.impl.MemberBOImpl;
 import dto.MemberDTO;
-import model.MemberModel;
 
 import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
@@ -29,16 +30,12 @@ public class ManageMembersController {
 
     private final ObservableList<MemberDTO> memberList =
             FXCollections.observableArrayList();
-    private final MemberModel memberModel = new MemberModel();
+    private final MemberBO memberBO = new MemberBOImpl();
     private final DateTimeFormatter formatter =
             DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
 
-    // =========================================
-    // INITIALIZE
-    // =========================================
     @FXML
     public void initialize() {
-
         memberTable.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY);
 
         memberIdColumn.setCellValueFactory(
@@ -75,7 +72,7 @@ public class ManageMembersController {
 
     private void loadAllMembersFromDB() {
         try {
-            memberList.setAll(memberModel.getAllMembers());
+            memberList.setAll(memberBO.getAllMembers());
             memberTable.setItems(memberList);
             updateMemberCount();
         } catch (Exception e) {
@@ -84,9 +81,6 @@ public class ManageMembersController {
         }
     }
 
-    // =========================================
-    // SEARCH MEMBER
-    // =========================================
     @FXML
     private void handleSearch() {
         String searchText = searchField.getText().trim().toLowerCase();
@@ -96,7 +90,7 @@ public class ManageMembersController {
         }
         try {
             ObservableList<MemberDTO> searchResults = FXCollections.observableArrayList();
-            for (MemberDTO dto : memberModel.getAllMembers()) {
+            for (MemberDTO dto : memberBO.getAllMembers()) {
                 String id = safeText(dto.getMemberId()).toLowerCase();
                 String name = safeText(dto.getFullName()).toLowerCase();
                 String email = safeText(dto.getEmail()).toLowerCase();
@@ -123,9 +117,6 @@ public class ManageMembersController {
         loadAllMembersFromDB();
     }
 
-    // =========================================
-    // EDIT MEMBER
-    // =========================================
     @FXML
     private void handleEdit() {
         MemberDTO selectedMember = memberTable.getSelectionModel().getSelectedItem();
@@ -171,7 +162,6 @@ public class ManageMembersController {
                         return;
                     }
 
-
                     MemberDTO dto = new MemberDTO(
                             memberIdField.getText().trim(),
                             name,
@@ -182,7 +172,7 @@ public class ManageMembersController {
                             LocalDateTime.now()
                     );
 
-                    boolean updated = memberModel.updateMember(dto);
+                    boolean updated = memberBO.updateMember(dto);
                     if (updated) {
                         loadAllMembersFromDB();
                         showInformation("Member Updated Successfully!");
@@ -197,9 +187,6 @@ public class ManageMembersController {
         });
     }
 
-    // =========================================
-    // DELETE MEMBER
-    // =========================================
     @FXML
     private void handleDelete() {
         MemberDTO selectedMember = memberTable.getSelectionModel().getSelectedItem();
@@ -216,7 +203,7 @@ public class ManageMembersController {
         confirmation.showAndWait().ifPresent(result -> {
             if (result == ButtonType.OK) {
                 try {
-                    boolean deleted = memberModel.deleteMember(selectedMember.getMemberId());
+                    boolean deleted = memberBO.deleteMember(selectedMember.getMemberId());
                     if (deleted) {
                         loadAllMembersFromDB();
                         showInformation("Member Deleted Successfully!");
