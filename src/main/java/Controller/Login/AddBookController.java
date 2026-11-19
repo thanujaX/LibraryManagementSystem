@@ -1,7 +1,8 @@
 package Controller.Login;
 
+import bo.BookBO;
+import bo.impl.BookBOImpl;
 import dto.BookDTO;
-import model.BookModel;
 
 import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
@@ -38,9 +39,10 @@ public class AddBookController implements Initializable {
     @FXML
     private Label lblMsg;
 
-    private final BookModel bookModel = new BookModel();
 
+    private final BookBO bookBO = new BookBOImpl();
 
+    // INITIALIZE
 
     @Override
     public void initialize(URL url, ResourceBundle rb) {
@@ -59,7 +61,7 @@ public class AddBookController implements Initializable {
         lblMsg.setText("");
     }
 
-
+    // ADD BOOK
 
     @FXML
     private void handleAddBook() {
@@ -75,8 +77,7 @@ public class AddBookController implements Initializable {
         String yearText = txtYear.getText().trim();
         String quantityText = txtQuantity.getText().trim();
 
-
-
+        // EMPTY VALIDATION
         if (isbn.isEmpty()
                 || title.isEmpty()
                 || author.isEmpty()
@@ -93,8 +94,7 @@ public class AddBookController implements Initializable {
             return;
         }
 
-
-
+        // NUMBER VALIDATION
         int year;
         int quantity;
 
@@ -136,8 +136,7 @@ public class AddBookController implements Initializable {
             return;
         }
 
-
-
+        // CREATE DTO
         BookDTO dto = new BookDTO(
                 isbn,
                 title,
@@ -148,10 +147,9 @@ public class AddBookController implements Initializable {
         );
 
 
-
         try {
 
-            boolean saved = bookModel.saveBook(dto);
+            boolean saved = bookBO.saveBook(dto);
 
             if (saved) {
 
@@ -168,7 +166,7 @@ public class AddBookController implements Initializable {
                 showMessage(
                         Alert.AlertType.WARNING,
                         "Save Failed",
-                        "This Book ISBN already exists or could not be saved."
+                        "This Book ID already exists or could not be saved."
                 );
             }
 
@@ -184,7 +182,7 @@ public class AddBookController implements Initializable {
         }
     }
 
-
+    //  CLEAR BUTTON
 
     @FXML
     private void handleClear() {
@@ -200,7 +198,7 @@ public class AddBookController implements Initializable {
         lblMsg.setText("");
     }
 
-
+    //  ALERT MESSAGE
 
     private void showMessage(
             Alert.AlertType type,
