@@ -15,7 +15,7 @@
             prefWidth="1200"
             prefHeight="700">
 
-    <!-- ==================== LEFT SIDEBAR ==================== -->
+    <!-- LEFT SIDEBAR  -->
 
     <left>
 
@@ -129,7 +129,7 @@
     </left>
 
 
-    <!-- ==================== MAIN DASHBOARD ==================== -->
+    <!-- MAIN DASHBOARD  -->
 
     <center>
 
@@ -144,7 +144,7 @@
             </padding>
 
 
-            <!-- ================= HEADER ================= -->
+            <!-- HEADER  -->
 
             <HBox alignment="CENTER_LEFT"
                   spacing="10">
@@ -170,7 +170,7 @@
             </HBox>
 
 
-            <!-- ================= STAT CARDS ================= -->
+            <!--  STAT CARDS  -->
 
             <HBox spacing="20">
 
@@ -265,7 +265,7 @@
             </HBox>
 
 
-            <!-- ================= WELCOME CARD ================= -->
+            <!--  WELCOME CARD  -->
 
             <VBox spacing="15"
                   styleClass="welcome-card">
