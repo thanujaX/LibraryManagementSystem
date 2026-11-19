@@ -1,5 +1,6 @@
 package App;
 
+import Util.HibernateUtil;
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
@@ -11,6 +12,9 @@ public class App extends Application {
     @Override
     public void start(Stage primaryStage) throws Exception {
 
+
+        HibernateUtil.getInstance();
+
         Parent root = FXMLLoader.load(
                 getClass().getResource("/fxml/Login.fxml")
         );
@@ -20,6 +24,13 @@ public class App extends Application {
         primaryStage.setTitle("Library Management System");
         primaryStage.setScene(scene);
         primaryStage.show();
+    }
+
+    @Override
+    public void stop() {
+
+        HibernateUtil.shutdown();
+        System.out.println("App Closed - Hibernate Shutdown Successfully!");
     }
 
     public static void main(String[] args) {
