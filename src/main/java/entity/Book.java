@@ -1,34 +1,48 @@
+
 package entity;
 
-import jakarta.persistence.Column;
-import jakarta.persistence.Entity;
-import jakarta.persistence.Id;
-import jakarta.persistence.Table;
+import jakarta.persistence.*;
+import java.time.LocalDateTime;
 
 @Entity
-@Table(name = "books")
+@Table(name = "book")
 public class Book {
 
     @Id
     @Column(name = "isbn")
-    private String id;
+    private String isbn;
 
+    @Column(name = "title")
     private String title;
+
+    @Column(name = "author")
     private String author;
+
+    @Column(name = "category")
     private String category;
-    private String publishedYear;
+
+    @Column(name = "published_year")
+    private int publishedYear;
+
+    @Column(name = "quantity")
     private int quantity;
 
     @Column(name = "available_quantity")
     private int availableQuantity;
 
+    @Column(name = "created_at")
+    private LocalDateTime createdAt;
+
+    @Column(name = "updated_at")
+    private LocalDateTime updatedAt;
+
     public Book() {
     }
 
-    public Book(String id, String title, String author,
-                String category, String publishedYear, int quantity) {
+    public Book(String isbn, String title, String author,
+                String category, int publishedYear, int quantity) {
 
-        this.id = id;
+        this.isbn = isbn;
         this.title = title;
         this.author = author;
         this.category = category;
@@ -37,12 +51,23 @@ public class Book {
         this.availableQuantity = quantity;
     }
 
-    public String getId() {
-        return id;
+    @PrePersist
+    protected void onCreate() {
+        createdAt = LocalDateTime.now();
+        updatedAt = LocalDateTime.now();
     }
 
-    public void setId(String id) {
-        this.id = id;
+    @PreUpdate
+    protected void onUpdate() {
+        updatedAt = LocalDateTime.now();
+    }
+
+    public String getIsbn() {
+        return isbn;
+    }
+
+    public void setIsbn(String isbn) {
+        this.isbn = isbn;
     }
 
     public String getTitle() {
@@ -69,11 +94,11 @@ public class Book {
         this.category = category;
     }
 
-    public String getPublishedYear() {
+    public int getPublishedYear() {
         return publishedYear;
     }
 
-    public void setPublishedYear(String publishedYear) {
+    public void setPublishedYear(int publishedYear) {
         this.publishedYear = publishedYear;
     }
 
@@ -93,16 +118,19 @@ public class Book {
         this.availableQuantity = availableQuantity;
     }
 
-    @Override
-    public String toString() {
-        return "Book{" +
-                "id='" + id + '\'' +
-                ", title='" + title + '\'' +
-                ", author='" + author + '\'' +
-                ", category='" + category + '\'' +
-                ", publishedYear='" + publishedYear + '\'' +
-                ", quantity=" + quantity +
-                ", availableQuantity=" + availableQuantity +
-                '}';
+    public LocalDateTime getCreatedAt() {
+        return createdAt;
+    }
+
+    public void setCreatedAt(LocalDateTime createdAt) {
+        this.createdAt = createdAt;
+    }
+
+    public LocalDateTime getUpdatedAt() {
+        return updatedAt;
+    }
+
+    public void setUpdatedAt(LocalDateTime updatedAt) {
+        this.updatedAt = updatedAt;
     }
 }
