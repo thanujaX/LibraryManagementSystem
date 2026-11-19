@@ -32,9 +32,8 @@ import java.util.Random;
 
 public class LoginController {
 
-    // =====================================
-    // LOGIN COMPONENTS
-    // =====================================
+    //  LOGIN COMPONENTS
+
 
     @FXML
     private TextField usernameField;
@@ -46,9 +45,8 @@ public class LoginController {
     private Label errorLabel;
 
 
-    // =====================================
-    // ANIMATION COMPONENTS
-    // =====================================
+    //  ANIMATION COMPONENTS
+
 
     @FXML
     private StackPane libraryPane;
@@ -60,9 +58,8 @@ public class LoginController {
     private Pane petalLayer;
 
 
-    // =====================================
-    // FLOWER ANIMATION VARIABLES
-    // =====================================
+    //  FLOWER ANIMATION VARIABLES
+
 
     private final List<Petal> petals = new ArrayList<>();
 
@@ -71,9 +68,8 @@ public class LoginController {
     private AnimationTimer petalAnimation;
 
 
-    // =====================================
     // INITIALIZE ALL ANIMATIONS
-    // =====================================
+
 
     @FXML
     public void initialize() {
@@ -88,9 +84,8 @@ public class LoginController {
     }
 
 
-    // =====================================
-    // LIBRARY IMAGE ZOOM ANIMATION
-    // =====================================
+    //  LIBRARY IMAGE ZOOM ANIMATION
+
 
     private void startImageAnimation() {
 
@@ -119,9 +114,8 @@ public class LoginController {
     }
 
 
-    // =====================================
-    // LIBRARY TITLE ANIMATION
-    // =====================================
+    //  LIBRARY TITLE ANIMATION
+
 
     private void startTitleAnimation() {
 
@@ -152,9 +146,8 @@ public class LoginController {
     }
 
 
-    // =====================================
-    // CREATE PINK AND WHITE FLOWER PETALS
-    // =====================================
+    //  CREATE PINK AND WHITE FLOWER PETALS
+
 
     private void createFlowerPetals() {
 
@@ -252,9 +245,8 @@ public class LoginController {
     }
 
 
-    // =====================================
-    // FLOWER PETALS FALLING ANIMATION
-    // =====================================
+    //  FLOWER PETALS FALLING ANIMATION
+
 
     private void startFlowerAnimation() {
 
@@ -345,9 +337,8 @@ public class LoginController {
     }
 
 
-    // =====================================
-    // PETAL CLASS
-    // =====================================
+    //  PETAL CLASS
+
 
     private static class Petal {
 
@@ -367,9 +358,8 @@ public class LoginController {
     }
 
 
-    // =====================================
-    // LOGIN FUNCTION
-    // =====================================
+    //  LOGIN FUNCTION
+
 
     @FXML
     private void handleLogin() {
@@ -472,9 +462,8 @@ public class LoginController {
     }
 
 
-    // =====================================
-    // CLEAR FUNCTION
-    // =====================================
+    //  CLEAR FUNCTION
+
 
     @FXML
     private void handleClear() {
