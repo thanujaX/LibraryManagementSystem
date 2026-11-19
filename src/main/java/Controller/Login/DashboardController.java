@@ -102,7 +102,7 @@ public class DashboardController {
     }
 
 
-    // ================= OPEN PAGE =================
+    //  OPEN PAGE
 
     private void openPage(
             String fxmlFile,
@@ -203,7 +203,7 @@ public class DashboardController {
     }
 
 
-    // ================= LOGOUT =================
+    //  LOGOUT
 
     @FXML
     private void handleLogout() {
@@ -237,7 +237,7 @@ public class DashboardController {
     }
 
 
-    // ================= LOGIN PAGE =================
+    //  LOGIN PAGE
 
     private void openLoginPage() {
 
