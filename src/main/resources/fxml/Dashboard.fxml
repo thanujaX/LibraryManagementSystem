@@ -15,7 +15,7 @@
             prefWidth="1200"
             prefHeight="700">
 
-    <!-- LEFT SIDEBAR  -->
+    <!-- ==================== LEFT SIDEBAR ==================== -->
 
     <left>
 
@@ -129,7 +129,7 @@
     </left>
 
 
-    <!-- MAIN DASHBOARD  -->
+    <!-- ==================== MAIN DASHBOARD ==================== -->
 
     <center>
 
@@ -144,7 +144,7 @@
             </padding>
 
 
-            <!-- HEADER  -->
+            <!-- ================= HEADER ================= -->
 
             <HBox alignment="CENTER_LEFT"
                   spacing="10">
@@ -170,7 +170,7 @@
             </HBox>
 
 
-            <!--  STAT CARDS  -->
+            <!-- ================= STAT CARDS ================= -->
 
             <HBox spacing="20">
 
@@ -178,10 +178,10 @@
                 <!-- Total Books -->
 
                 <VBox prefWidth="210"
-                      minWidth="210"
+                      minWidth="120" HBox.hgrow="ALWAYS" maxWidth="Infinity"
                       prefHeight="145"
                       spacing="8"
-                      styleClass="stat-card">
+                      styleClass="stat-card, stat-aqua">
 
                     <Label text="BOOKS"
                            styleClass="card-heading"/>
@@ -200,10 +200,10 @@
                 <!-- Total Members -->
 
                 <VBox prefWidth="210"
-                      minWidth="210"
+                      minWidth="120" HBox.hgrow="ALWAYS" maxWidth="Infinity"
                       prefHeight="145"
                       spacing="8"
-                      styleClass="stat-card">
+                      styleClass="stat-card, stat-green">
 
                     <Label text="MEMBERS"
                            styleClass="card-heading"/>
@@ -222,10 +222,10 @@
                 <!-- Currently Borrowed -->
 
                 <VBox prefWidth="210"
-                      minWidth="210"
+                      minWidth="120" HBox.hgrow="ALWAYS" maxWidth="Infinity"
                       prefHeight="145"
                       spacing="8"
-                      styleClass="stat-card">
+                      styleClass="stat-card, stat-yellow">
 
                     <Label text="BORROWED"
                            styleClass="card-heading"/>
@@ -244,10 +244,10 @@
                 <!-- Overdue -->
 
                 <VBox prefWidth="210"
-                      minWidth="210"
+                      minWidth="120" HBox.hgrow="ALWAYS" maxWidth="Infinity"
                       prefHeight="145"
                       spacing="8"
-                      styleClass="stat-card">
+                      styleClass="stat-card, stat-red">
 
                     <Label text="OVERDUE"
                            styleClass="card-heading"/>
@@ -265,7 +265,7 @@
             </HBox>
 
 
-            <!--  WELCOME CARD  -->
+            <!-- ================= WELCOME CARD ================= -->
 
             <VBox spacing="15"
                   styleClass="welcome-card">

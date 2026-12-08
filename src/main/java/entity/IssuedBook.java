@@ -13,11 +13,19 @@ public class IssuedBook {
     private int issueId;
 
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "member_id", referencedColumnName = "member_id", nullable = false)
+    @JoinColumn(
+            name = "member_id",
+            referencedColumnName = "member_id",
+            nullable = false
+    )
     private Member member;
 
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "isbn", referencedColumnName = "isbn", nullable = false)
+    @JoinColumn(
+            name = "isbn",
+            referencedColumnName = "isbn",
+            nullable = false
+    )
     private Book book;
 
     @Column(name = "issue_date", nullable = false)

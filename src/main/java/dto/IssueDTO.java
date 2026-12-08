@@ -16,7 +16,7 @@ public class IssueDTO {
     public IssueDTO() {
     }
 
-
+    // Constructor for issuing a book
     public IssueDTO(String memberId, String isbn,
                     LocalDate issueDate,
                     LocalDate dueDate,
@@ -29,7 +29,7 @@ public class IssueDTO {
         this.status = status;
     }
 
-
+    // Constructor without book title
     public IssueDTO(int issueId, String memberId,
                     String isbn, LocalDate issueDate,
                     LocalDate dueDate, LocalDate returnDate,

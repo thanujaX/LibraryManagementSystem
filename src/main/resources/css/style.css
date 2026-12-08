@@ -745,3 +745,8 @@
 .table-row-cell:selected .text {
     -fx-fill: white;
 }
+.stat-card.stat-aqua { -fx-background-color: #1D4ED8; }
+.stat-card.stat-green { -fx-background-color: #047857; }
+.stat-card.stat-yellow { -fx-background-color: #6D28D9; }
+.stat-card.stat-red { -fx-background-color: #B91C1C; }
+.stat-card .card-heading { -fx-text-fill: white; -fx-font-size: 12px; }

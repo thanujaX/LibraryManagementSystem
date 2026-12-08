@@ -29,10 +29,19 @@ public class DashboardController {
     @FXML
     private void initialize() {
 
-        totalBooksLabel.setText("0");
-        totalMembersLabel.setText("0");
-        borrowedBooksLabel.setText("0");
-        overdueBooksLabel.setText("0");
+        try {
+            long[] counts = new model.DashboardModel().getCounts();
+            totalBooksLabel.setText(Long.toString(counts[0]));
+            totalMembersLabel.setText(Long.toString(counts[1]));
+            borrowedBooksLabel.setText(Long.toString(counts[2]));
+            overdueBooksLabel.setText(Long.toString(counts[3]));
+        } catch (RuntimeException | LinkageError ex) {
+            ex.printStackTrace();
+            for (Label label : new Label[]{totalBooksLabel, totalMembersLabel, borrowedBooksLabel, overdueBooksLabel}) {
+                label.setText("—");
+                label.setTooltip(new javafx.scene.control.Tooltip("Database unavailable. Check connection and reopen Dashboard."));
+            }
+        }
     }
 
 
@@ -102,108 +111,18 @@ public class DashboardController {
     }
 
 
-    //  OPEN PAGE
+    // ================= OPEN PAGE =================
 
     private void openPage(
             String fxmlFile,
             String pageTitle
     ) {
 
-        try {
-
-            URL fxmlUrl =
-                    getClass().getResource(fxmlFile);
-
-
-
-            if (fxmlUrl == null) {
-
-                Alert alert =
-                        new Alert(Alert.AlertType.ERROR);
-
-                alert.setTitle(
-                        "Navigation Error"
-                );
-
-                alert.setHeaderText(
-                        "FXML File Not Found"
-                );
-
-                alert.setContentText(
-                        "Cannot find:\n\n"
-                                + fxmlFile
-                                + "\n\n"
-                                + "Check that the file is located in:\n"
-                                + "src/main/resources"
-                                + fxmlFile
-                );
-
-                alert.showAndWait();
-
-                return;
-            }
-
-
-            FXMLLoader loader =
-                    new FXMLLoader(fxmlUrl);
-
-
-            Parent root =
-                    loader.load();
-
-
-            Scene scene =
-                    new Scene(root);
-
-
-            Stage stage =
-                    new Stage();
-
-
-            stage.setTitle(
-                    "Library Management System - "
-                            + pageTitle
-            );
-
-            stage.setScene(scene);
-
-            stage.setResizable(true);
-
-            stage.show();
-
-
-        } catch (Exception e) {
-
-            e.printStackTrace();
-
-
-            Alert alert =
-                    new Alert(
-                            Alert.AlertType.ERROR
-                    );
-
-            alert.setTitle(
-                    "Navigation Error"
-            );
-
-            alert.setHeaderText(
-                    "Unable to Open Page"
-            );
-
-            alert.setContentText(
-                    "FXML: "
-                            + fxmlFile
-                            + "\n\n"
-                            + "Error:\n"
-                            + e.getMessage()
-            );
-
-            alert.showAndWait();
-        }
+        Util.SceneManager.navigate((Stage) totalBooksLabel.getScene().getWindow(),
+                fxmlFile.replace("/fxml/", "").replace(".fxml", ""), pageTitle);
     }
 
-
-    //  LOGOUT
+    // ================= LOGOUT =================
 
     @FXML
     private void handleLogout() {
@@ -237,7 +156,7 @@ public class DashboardController {
     }
 
 
-    //  LOGIN PAGE
+    // ================= LOGIN PAGE =================
 
     private void openLoginPage() {
 
